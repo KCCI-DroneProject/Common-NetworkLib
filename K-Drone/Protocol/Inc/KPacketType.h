@@ -15,6 +15,7 @@ struct KPacketHeader
 {
     static constexpr std::uint16_t K_MAGIC = 0x4B43; // ASCII "KC"
     static constexpr std::size_t K_SERIALIZED_SIZE = 8;
+
     // UART 수신 버퍼 크기의 기준이다. 이보다 긴 payloadSize는 깨진 값으로 보고 버린다.
     static constexpr std::size_t K_MAX_UART_PAYLOAD_SIZE = 256;
 
