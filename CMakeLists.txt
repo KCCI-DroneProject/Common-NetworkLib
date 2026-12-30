@@ -13,7 +13,6 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     K-Drone/Checksum/Inc
     K-Drone/Protocol/Inc
     K-Drone/Serialization/Inc
-    K-Drone/Types/Inc
 )
 
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_20)

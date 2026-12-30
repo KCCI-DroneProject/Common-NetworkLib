@@ -12,7 +12,6 @@
 | `K-Drone/Protocol/` | 패킷 헤더, 패킷 종류 ID, 명령 ID |
 | `K-Drone/Serialization/` | 패킷 ↔ 바이트 배열 변환 |
 | `K-Drone/Checksum/` | CRC32 |
-| `K-Drone/Types/` | 공용 자료형 |
 | `build/` | CMake 빌드 산출물. 커밋하지 않는다 |
 
 - 모듈마다 헤더는 `Inc/`, 소스는 `Src/`에 둔다. `.cpp`를 추가하면 `CMakeLists.txt`의 `add_library`에, 새 `Inc/` 폴더를 만들면 `target_include_directories`에 등록한다.
