@@ -9,7 +9,7 @@
 ## 폴더 구조
 | 경로 | 내용 |
 | --- | --- |
-| `K-Drone/Protocol/` | 패킷 헤더, 패킷 종류 ID, 명령 ID |
+| `K-Drone/Protocol/` | 패킷 헤더, 메시지 ID, ID 비트 처리 함수 |
 | `K-Drone/Serialization/` | 패킷 ↔ 바이트 배열 변환 |
 | `K-Drone/Checksum/` | CRC32 |
 | `build/` | CMake 빌드 산출물. 커밋하지 않는다 |
@@ -46,7 +46,7 @@
 ### 하면 좋은 것
 - 값이 변하지 않는 변수와 매개변수, 멤버를 바꾸지 않는 멤버 함수에는 `const`를 붙인다.
 - 컴파일 타임에 정해지는 값과 함수는 `constexpr`로 만든다.
-- 헤더와 소스는 직접 쓰는 표준 헤더를 스스로 include한다. ControlServer의 PCH에 기대면 ESP32에서 빌드되지 않는다.
+- 표준 헤더는 `CMakeLists.txt`의 `target_precompile_headers`에 등록하고, 헤더와 소스에서 따로 include하지 않는다. `PUBLIC`이라 링크한 장치에도 전달된다.
 - 상속하지 않을 클래스에는 `final`을, 부모 클래스에는 `virtual` 소멸자를, 재정의 함수에는 `override`를 붙인다.
 - 복사 생성자·복사 대입이 필요 없으면 `= delete`로 삭제한다.
 - 상황에 맞는 애트리뷰트를 쓴다. (`[[nodiscard]]`, `[[maybe_unused]]`, `[[fallthrough]]` 등)
