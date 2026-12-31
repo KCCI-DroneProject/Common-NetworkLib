@@ -3,6 +3,8 @@
 #include "KProtocol.h"
 #include "KSerializer.h"
 
+#include <algorithm>
+
 namespace KDrone
 {
 KFrameSplitter::KFrameSplitter(const KDevice inDevice, const std::uint16_t inFrameId, const std::span<const std::uint8_t> inJpeg)

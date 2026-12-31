@@ -46,7 +46,7 @@
 ### 하면 좋은 것
 - 값이 변하지 않는 변수와 매개변수, 멤버를 바꾸지 않는 멤버 함수에는 `const`를 붙인다.
 - 컴파일 타임에 정해지는 값과 함수는 `constexpr`로 만든다.
-- 표준 헤더는 `CMakeLists.txt`의 `target_precompile_headers`에 등록하고, 헤더와 소스에서 따로 include하지 않는다. `PUBLIC`이라 링크한 장치에도 전달된다.
+- 표준 헤더는 쓰는 파일에서 직접 include한다. PCH는 링크한 장치의 빌드에 영향을 주므로 쓰지 않는다.
 - 상속하지 않을 클래스에는 `final`을, 부모 클래스에는 `virtual` 소멸자를, 재정의 함수에는 `override`를 붙인다.
 - 복사 생성자·복사 대입이 필요 없으면 `= delete`로 삭제한다.
 - 상황에 맞는 애트리뷰트를 쓴다. (`[[nodiscard]]`, `[[maybe_unused]]`, `[[fallthrough]]` 등)

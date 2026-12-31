@@ -2,6 +2,8 @@
 
 #include "KPacketUtils.h"
 
+#include <cstdint>
+
 namespace KDrone
 {
 // 연결 확인

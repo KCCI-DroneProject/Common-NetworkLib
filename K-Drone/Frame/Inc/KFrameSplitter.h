@@ -2,6 +2,10 @@
 
 #include "KPacketType.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <span>
+
 namespace KDrone
 {
 // JPEG 한 장을 여러 패킷으로 나눈다. JPEG는 가리키기만 하므로 다 보낼 때까지 유지해야 한다.

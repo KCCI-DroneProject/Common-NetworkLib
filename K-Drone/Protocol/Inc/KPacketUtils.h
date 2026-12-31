@@ -2,6 +2,10 @@
 
 #include "KPacketType.h"
 
+#include <array>
+#include <cstdint>
+#include <span>
+
 namespace KDrone
 {
 // messageId 16비트 (ACK, NFY가 둘 다 0이면 REQ)

@@ -2,6 +2,13 @@
 
 #include "KPacketType.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <span>
+#include <string_view>
+#include <tuple>
+#include <type_traits>
+
 namespace KDrone
 {
 // 받을 때: 패킷(빅 엔디언) -> 장치 메모리(리틀 엔디언). operator>>에서 변환한다.

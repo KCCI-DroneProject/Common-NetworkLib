@@ -1,5 +1,7 @@
 #include "KDeserializer.h"
 
+#include <bit>
+
 namespace KDrone
 {
 KDeserializer &KDeserializer::operator>>(float &outValue)

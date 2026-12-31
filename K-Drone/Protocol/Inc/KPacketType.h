@@ -1,5 +1,9 @@
 #pragma once
 
+#include <cstddef>
+#include <cstdint>
+#include <tuple>
+
 // CRC32는 UART로 보낼 때만 맨 뒤에 붙인다.
 // Wi-Fi: [KPacketHeader 8 | Payload]
 // UART : [KPacketHeader 8 | Payload | CRC32 4]

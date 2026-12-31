@@ -2,6 +2,8 @@
 
 #include "KDeserializer.h"
 
+#include <algorithm>
+
 namespace KDrone
 {
 // 이보다 더 뒤처진 번호는 늦은 조각이 아니라 보내는 장치가 재부팅한 것으로 본다.

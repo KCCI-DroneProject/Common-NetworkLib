@@ -2,6 +2,11 @@
 
 #include "KPacketType.h"
 
+#include <array>
+#include <cstddef>
+#include <cstdint>
+#include <span>
+
 namespace KDrone
 {
 // 받은 조각을 모아 JPEG 한 장으로 합친다. 순서가 바뀌거나 중복된 조각도 처리한다.

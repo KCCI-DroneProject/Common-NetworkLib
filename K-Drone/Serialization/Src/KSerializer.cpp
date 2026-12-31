@@ -1,5 +1,8 @@
 #include "KSerializer.h"
 
+#include <algorithm>
+#include <bit>
+
 namespace KDrone
 {
 KSerializer &KSerializer::operator<<(const float value)
