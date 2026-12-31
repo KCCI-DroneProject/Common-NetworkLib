@@ -21,8 +21,8 @@
 | 대상 | 규칙 | 예시 |
 | --- | --- | --- |
 | 네임스페이스 | `KDrone` 하나로 통합. 안에 네임스페이스를 또 만들지 않는다 | `namespace KDrone { ... }` |
-| 변수·매개변수·멤버 변수 | camelCase, 접두사 없음 | `payloadSize` |
-| 멤버와 이름이 겹치는 매개변수 | 앞에 `_`를 붙임 | `KPoint(const int _xPos) : xPos(_xPos)` |
+| 변수·멤버 변수 | camelCase, 접두사 없음 | `payloadSize` |
+| 매개변수 | 읽기만 하면 `in`, 함수가 값을 채우면 `out` 접두사 + PascalCase. 새 코드부터 적용한다 | `inPayload`, `outPacketBuffer` |
 | bool | `is`, `has`, `can`으로 시작 | `isValid` |
 | 함수·멤버 함수 | PascalCase | `GetSize()` |
 | 이벤트 함수 | 함수 규칙 + `On` 접두사 | `OnSignalLost()` |
@@ -54,7 +54,7 @@
 
 ### 형식
 - 헤더는 `#pragma once`를 사용한다. `.cpp` 파일에는 넣지 않는다.
-- 들여쓰기는 공백 4칸, 중괄호는 여는/닫는 중괄호를 각각 독립된 줄에 둔다. 형식은 `.clang-format`을 따른다.
+- 들여쓰기는 공백 4칸, 중괄호는 여는/닫는 중괄호를 각각 독립된 줄에 둔다. 클래스 안에 정의하는 짧은 함수는 한 줄로 쓴다. 형식은 `.clang-format`을 따른다.
 - 새로 작성하거나 수정하는 코드에만 적용하고, 관련 없는 기존 코드를 재포맷하지 않는다.
 
 ## 프로토콜 규칙

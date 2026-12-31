@@ -8,9 +8,7 @@ namespace KDrone
 class KDeserializer final
 {
 public:
-    explicit KDeserializer(const std::span<const std::uint8_t> _buffer) : buffer(_buffer)
-    {
-    }
+    explicit KDeserializer(const std::span<const std::uint8_t> _buffer) : buffer(_buffer) {}
 
     template <typename T>
         requires(std::is_integral_v<T> || std::is_enum_v<T>)
@@ -38,10 +36,7 @@ public:
     // 복사하지 않고 수신 버퍼를 가리킨다. 수신 버퍼를 다시 쓰기 전까지만 유효하다. 실패하면 빈 span이다.
     [[nodiscard]] std::span<const std::uint8_t> ReadBytes(std::size_t size);
 
-    [[nodiscard]] bool IsValid() const
-    {
-        return isValid;
-    }
+    [[nodiscard]] bool IsValid() const { return isValid; }
 
 private:
     // 모든 타입을 함수 하나로 처리하려고 가장 큰 8바이트로 돌려준다. 실제로는 size 바이트만 읽는다.

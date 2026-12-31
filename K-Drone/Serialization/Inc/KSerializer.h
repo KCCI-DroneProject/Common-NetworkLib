@@ -8,9 +8,7 @@ namespace KDrone
 class KSerializer final
 {
 public:
-    explicit KSerializer(const std::span<std::uint8_t> _buffer) : buffer(_buffer)
-    {
-    }
+    explicit KSerializer(const std::span<std::uint8_t> _buffer) : buffer(_buffer) {}
 
     template <typename T>
         requires(std::is_integral_v<T> || std::is_enum_v<T>)
@@ -34,15 +32,9 @@ public:
     KSerializer &operator<<(const KPacketHeader &header);
     KSerializer &operator<<(std::span<const std::uint8_t> bytes);
 
-    [[nodiscard]] bool IsValid() const
-    {
-        return isValid;
-    }
+    [[nodiscard]] bool IsValid() const { return isValid; }
 
-    [[nodiscard]] std::size_t GetSize() const
-    {
-        return offset;
-    }
+    [[nodiscard]] std::size_t GetSize() const { return offset; }
 
 private:
     // 모든 타입을 함수 하나로 처리하려고 가장 큰 8바이트로 받는다. 실제로는 size 바이트만 쓴다.

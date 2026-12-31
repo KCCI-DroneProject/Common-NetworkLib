@@ -10,4 +10,10 @@ TabWidth: 4
 UseTab: Never
 
 # Maximum line length.
-ColumnLimit: 120
+ColumnLimit: 140
+
+# Keep short member functions defined in a class on one line.
+AllowShortFunctionsOnASingleLine: Inline
+
+# Align access modifiers with the class.
+AccessModifierOffset: -4
