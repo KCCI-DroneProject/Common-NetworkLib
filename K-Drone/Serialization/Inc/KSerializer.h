@@ -20,9 +20,19 @@ public:
         return *this;
     }
 
+    // K_SERIALIZE_FIELDS를 적은 구조체를 적힌 순서대로 쓴다.
+    template <typename T>
+        requires requires(const T &value) { value.GetFields(); }
+    KSerializer &operator<<(const T &value)
+    {
+        std::apply([this](const auto &...fields) { ((*this << fields), ...); }, value.GetFields());
+        return *this;
+    }
+
     KSerializer &operator<<(float value);
     KSerializer &operator<<(double value);
     KSerializer &operator<<(const KPacketHeader &header);
+    KSerializer &operator<<(std::span<const std::uint8_t> bytes);
 
     [[nodiscard]] bool IsValid() const
     {

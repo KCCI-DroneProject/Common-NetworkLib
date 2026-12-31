@@ -17,6 +17,25 @@ KSerializer &KSerializer::operator<<(const KPacketHeader &header)
     return *this << header.magic << header.messageId << header.payloadSize;
 }
 
+KSerializer &KSerializer::operator<<(const std::span<const std::uint8_t> bytes)
+{
+    if (!isValid)
+    {
+        return *this;
+    }
+
+    const std::size_t remainingSize = buffer.size() - offset;
+    if (bytes.size() > remainingSize)
+    {
+        isValid = false;
+        return *this;
+    }
+
+    std::copy(bytes.begin(), bytes.end(), buffer.begin() + offset);
+    offset += bytes.size();
+    return *this;
+}
+
 void KSerializer::Write(const std::uint64_t value, const std::size_t size)
 {
     if (!isValid)

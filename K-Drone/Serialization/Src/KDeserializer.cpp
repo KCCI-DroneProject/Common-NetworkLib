@@ -24,6 +24,25 @@ KDeserializer &KDeserializer::operator>>(KPacketHeader &outHeader)
     return *this;
 }
 
+std::span<const std::uint8_t> KDeserializer::ReadBytes(const std::size_t size)
+{
+    if (!isValid)
+    {
+        return {};
+    }
+
+    const std::size_t remainingSize = buffer.size() - offset;
+    if (size > remainingSize)
+    {
+        isValid = false;
+        return {};
+    }
+
+    const std::span<const std::uint8_t> bytes = buffer.subspan(offset, size);
+    offset += size;
+    return bytes;
+}
+
 std::uint64_t KDeserializer::Read(const std::size_t size)
 {
     if (!isValid)

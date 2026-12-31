@@ -20,11 +20,23 @@ public:
         return *this;
     }
 
+    // K_SERIALIZE_FIELDS를 적은 구조체를 적힌 순서대로 읽는다.
+    template <typename T>
+        requires requires(T &value) { value.GetFields(); }
+    KDeserializer &operator>>(T &outValue)
+    {
+        std::apply([this](auto &...outFields) { ((*this >> outFields), ...); }, outValue.GetFields());
+        return *this;
+    }
+
     KDeserializer &operator>>(float &outValue);
     KDeserializer &operator>>(double &outValue);
 
     // magic이 다르면 실패로 처리한다.
     KDeserializer &operator>>(KPacketHeader &outHeader);
+
+    // 복사하지 않고 수신 버퍼를 가리킨다. 수신 버퍼를 다시 쓰기 전까지만 유효하다. 실패하면 빈 span이다.
+    [[nodiscard]] std::span<const std::uint8_t> ReadBytes(std::size_t size);
 
     [[nodiscard]] bool IsValid() const
     {
