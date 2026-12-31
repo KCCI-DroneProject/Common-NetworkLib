@@ -12,13 +12,13 @@ namespace KDrone
 class KFrameSplitter final
 {
 public:
-    KFrameSplitter(KDevice inDevice, std::uint16_t inFrameId, std::span<const std::uint8_t> inJpeg);
+    KFrameSplitter(KDevice device, std::uint16_t frameId, std::span<const std::uint8_t> inJpeg);
 
     // JPEG가 비었거나 K_MAX_FRAME_SIZE보다 크면 0이다.
     [[nodiscard]] std::uint8_t GetChunkCount() const { return chunkCount; }
 
-    // inChunkIndex번째 조각을 바로 전송할 수 있는 패킷으로 만들고 크기를 돌려준다. 실패하면 0이다.
-    [[nodiscard]] std::size_t WritePacket(std::uint8_t inChunkIndex, std::span<std::uint8_t> outPacketBuffer) const;
+    // chunkIndex번째 조각을 바로 전송할 수 있는 패킷으로 만들고 크기를 돌려준다. 실패하면 0이다.
+    [[nodiscard]] std::size_t WritePacket(std::uint8_t chunkIndex, std::span<std::uint8_t> outPacketBuffer) const;
 
     // 다음 조각을 순서대로 패킷으로 만든다. 다 만들었거나 실패하면 0이다.
     [[nodiscard]] std::size_t WriteNextPacket(std::span<std::uint8_t> outPacketBuffer);

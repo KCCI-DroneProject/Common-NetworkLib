@@ -23,7 +23,7 @@ public:
     [[nodiscard]] std::span<const std::uint8_t> GetFrame() const;
 
 private:
-    [[nodiscard]] bool IsLateFrame(std::uint16_t inFrameId) const;
+    [[nodiscard]] bool IsLateFrame(std::uint16_t receivedFrameId) const;
 
     std::span<std::uint8_t> frameBuffer;
     std::array<bool, KFrameHeader::K_MAX_CHUNK_COUNT> hasChunk{};

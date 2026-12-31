@@ -43,7 +43,7 @@ public:
     // 복사하지 않고 수신 버퍼를 가리킨다. 수신 버퍼를 다시 쓰기 전까지만 유효하다. 실패하면 빈 span이다.
     [[nodiscard]] std::span<const std::uint8_t> ReadBytes(std::size_t size);
     // ReadBytes와 같고 문자열로 돌려준다. '\0'으로 끝나지 않는다.
-    [[nodiscard]] std::string_view ReadString(std::size_t inSize);
+    [[nodiscard]] std::string_view ReadString(std::size_t size);
 
     [[nodiscard]] bool IsValid() const { return isValid; }
 

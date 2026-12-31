@@ -22,7 +22,7 @@
 | --- | --- | --- |
 | 네임스페이스 | `KDrone` 하나로 통합. 안에 네임스페이스를 또 만들지 않는다 | `namespace KDrone { ... }` |
 | 변수·멤버 변수 | camelCase, 접두사 없음 | `payloadSize` |
-| 매개변수 | 읽기만 하면 `in`, 함수가 값을 채우면 `out` 접두사 + PascalCase. 새 코드부터 적용한다 | `inPayload`, `outPacketBuffer` |
+| 매개변수 | 정수·enum 등 값으로 복사하는 매개변수는 접두사 없이 camelCase. 참조·포인터·뷰(`span`, `string_view`)는 읽기만 하면 `in`, 함수가 값을 채우면 `out` 접두사 + PascalCase. 새 코드부터 적용한다 | `chunkIndex`, `inPayload`, `outPacketBuffer` |
 | bool | `is`, `has`, `can`으로 시작 | `isValid` |
 | 함수·멤버 함수 | PascalCase | `GetSize()` |
 | 이벤트 함수 | 함수 규칙 + `On` 접두사 | `OnSignalLost()` |
