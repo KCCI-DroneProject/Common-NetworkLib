@@ -7,8 +7,8 @@
 
 namespace KDrone
 {
-KFrameSplitter::KFrameSplitter(const KDevice device, const std::uint16_t frameId, const std::span<const std::uint8_t> inJpeg)
-    : jpeg(inJpeg), device(device), frameId(frameId)
+KFrameSplitter::KFrameSplitter(const KDevice _device, const std::uint16_t _frameId, const std::span<const std::uint8_t> inJpeg)
+    : jpeg(inJpeg), device(_device), frameId(_frameId)
 {
     if (jpeg.empty() || jpeg.size() > KFrameHeader::K_MAX_FRAME_SIZE)
     {

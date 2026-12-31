@@ -12,7 +12,7 @@ namespace KDrone
 class KFrameSplitter final
 {
 public:
-    KFrameSplitter(KDevice device, std::uint16_t frameId, std::span<const std::uint8_t> inJpeg);
+    KFrameSplitter(KDevice _device, std::uint16_t _frameId, std::span<const std::uint8_t> inJpeg);
 
     // JPEG가 비었거나 K_MAX_FRAME_SIZE보다 크면 0이다.
     [[nodiscard]] std::uint8_t GetChunkCount() const { return chunkCount; }

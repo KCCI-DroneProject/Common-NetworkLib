@@ -74,7 +74,7 @@ std::span<const std::uint8_t> KFrameAssembler::GetFrame() const
     return frameBuffer.first(frameSize);
 }
 
-bool KFrameAssembler::IsLateFrame(const std::uint16_t receivedFrameId) const
+bool KFrameAssembler::IsLateFrame(const std::uint16_t _frameId) const
 {
     if (chunkCount == 0)
     {
@@ -82,7 +82,7 @@ bool KFrameAssembler::IsLateFrame(const std::uint16_t receivedFrameId) const
     }
 
     // 65535 다음에 0으로 돌아가도 차이가 맞게 나오도록 16비트로 계산한다.
-    const std::uint16_t lateFrames = static_cast<std::uint16_t>(frameId - receivedFrameId);
+    const std::uint16_t lateFrames = static_cast<std::uint16_t>(frameId - _frameId);
     return lateFrames <= K_MAX_LATE_FRAMES;
 }
 } // namespace KDrone
