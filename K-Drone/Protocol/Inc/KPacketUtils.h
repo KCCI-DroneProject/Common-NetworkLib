@@ -11,6 +11,32 @@ constexpr std::uint16_t K_ACK_BIT = 0x8000;
 constexpr std::uint16_t K_NOTIFY_BIT = 0x4000;
 constexpr std::uint16_t K_DEVICE_MASK = 0x3F00;
 
+constexpr std::uint32_t K_CRC32_POLYNOMIAL = 0xEDB88320;
+
+// CRC32 Lookup Table 생성 constexpr 함수
+[[nodiscard]] constexpr std::array<std::uint32_t, 256> MakeCrc32Table()
+{
+    std::array<std::uint32_t, 256> table{};
+    for (std::uint32_t i = 0; i < table.size(); ++i)
+    {
+        std::uint32_t crc = i;
+        for (int bit = 0; bit < 8; ++bit)
+        {
+            const bool isLowestBitSet = (crc & 1) != 0;
+            crc >>= 1;
+            if (isLowestBitSet)
+            {
+                crc ^= K_CRC32_POLYNOMIAL;
+            }
+        }
+        table[i] = crc;
+    }
+    return table;
+}
+
+// 플래시 1KB. CalculateCrc32를 부르는 장치에만 들어간다.
+inline constexpr std::array<std::uint32_t, 256> K_CRC32_TABLE = MakeCrc32Table();
+
 [[nodiscard]] constexpr std::uint16_t MakeAck(const std::uint16_t requestId)
 {
     return static_cast<std::uint16_t>(requestId | K_ACK_BIT);
@@ -52,5 +78,16 @@ constexpr std::uint16_t K_DEVICE_MASK = 0x3F00;
     header.messageId = SetDevice(messageId, device);
     header.payloadSize = payloadSize;
     return header;
+}
+
+// 표준 CRC-32(이더넷, zip, Python zlib.crc32와 같은 결과). UART 패킷의 헤더와 Payload 전체를 넣는다.
+[[nodiscard]] constexpr std::uint32_t CalculateCrc32(const std::span<const std::uint8_t> inBytes)
+{
+    std::uint32_t crc = 0xFFFFFFFF;
+    for (const std::uint8_t byte : inBytes)
+    {
+        crc = (crc >> 8) ^ K_CRC32_TABLE[(crc ^ byte) & 0xFF];
+    }
+    return ~crc;
 }
 } // namespace KDrone

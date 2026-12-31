@@ -9,9 +9,8 @@
 ## 폴더 구조
 | 경로 | 내용 |
 | --- | --- |
-| `K-Drone/Protocol/` | 패킷·프레임 헤더, 메시지 ID, 헤더·ID 조립 함수 |
+| `K-Drone/Protocol/` | 패킷·프레임 헤더, 메시지 ID, 헤더·ID 조립 함수, CRC32 계산 |
 | `K-Drone/Serialization/` | 패킷 ↔ 바이트 배열 변환 |
-| `K-Drone/Checksum/` | CRC32 |
 | `K-Drone/Frame/` | JPEG 프레임을 패킷으로 나누기, 합치기 |
 | `build/` | CMake 빌드 산출물. 커밋하지 않는다 |
 
@@ -27,7 +26,7 @@
 | bool | `is`, `has`, `can`으로 시작 | `isValid` |
 | 함수·멤버 함수 | PascalCase | `GetSize()` |
 | 이벤트 함수 | 함수 규칙 + `On` 접두사 | `OnSignalLost()` |
-| 클래스·구조체 | `K` + PascalCase | `KPacketHeader`, `KCrc32` |
+| 클래스·구조체 | `K` + PascalCase | `KPacketHeader`, `KSerializer` |
 | 상수 | `K_` + 대문자 SNAKE_CASE | `K_MAX_PACKET_SIZE` |
 | 모듈 파일 | 클래스명과 일치하는 `.h` / `.cpp` 짝 | `KSerializer.h`, `KSerializer.cpp` |
 

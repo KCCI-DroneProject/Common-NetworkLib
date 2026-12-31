@@ -3,7 +3,6 @@ cmake_minimum_required(VERSION 3.16)
 project(KNetwork LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
-    K-Drone/Checksum/Src/KCrc32.cpp
     K-Drone/Frame/Src/KFrameAssembler.cpp
     K-Drone/Frame/Src/KFrameSplitter.cpp
     K-Drone/Serialization/Src/KDeserializer.cpp
@@ -12,7 +11,6 @@ add_library(${PROJECT_NAME} STATIC
 
 # 헤더 폴더. 라이브러리를 링크한 프로젝트에도 전달된다.
 target_include_directories(${PROJECT_NAME} PUBLIC
-    K-Drone/Checksum/Inc
     K-Drone/Frame/Inc
     K-Drone/Protocol/Inc
     K-Drone/Serialization/Inc
