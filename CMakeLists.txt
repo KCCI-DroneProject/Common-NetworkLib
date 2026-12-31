@@ -4,6 +4,8 @@ project(KNetwork LANGUAGES CXX)
 
 add_library(${PROJECT_NAME} STATIC
     K-Drone/Checksum/Src/KCrc32.cpp
+    K-Drone/Frame/Src/KFrameAssembler.cpp
+    K-Drone/Frame/Src/KFrameSplitter.cpp
     K-Drone/Serialization/Src/KDeserializer.cpp
     K-Drone/Serialization/Src/KSerializer.cpp
 )
@@ -11,6 +13,7 @@ add_library(${PROJECT_NAME} STATIC
 # 헤더 폴더. 라이브러리를 링크한 프로젝트에도 전달된다.
 target_include_directories(${PROJECT_NAME} PUBLIC
     K-Drone/Checksum/Inc
+    K-Drone/Frame/Inc
     K-Drone/Protocol/Inc
     K-Drone/Serialization/Inc
 )
@@ -18,6 +21,7 @@ target_include_directories(${PROJECT_NAME} PUBLIC
 # 공용 표준 헤더. 라이브러리를 링크한 프로젝트에도 전달되며, STM32의 C 파일에는 적용하지 않는다.
 target_precompile_headers(${PROJECT_NAME} PUBLIC
     "$<$<COMPILE_LANGUAGE:CXX>:<algorithm$<ANGLE-R>>"
+    "$<$<COMPILE_LANGUAGE:CXX>:<array$<ANGLE-R>>"
     "$<$<COMPILE_LANGUAGE:CXX>:<bit$<ANGLE-R>>"
     "$<$<COMPILE_LANGUAGE:CXX>:<cstddef$<ANGLE-R>>"
     "$<$<COMPILE_LANGUAGE:CXX>:<cstdint$<ANGLE-R>>"

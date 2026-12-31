@@ -9,9 +9,10 @@
 ## 폴더 구조
 | 경로 | 내용 |
 | --- | --- |
-| `K-Drone/Protocol/` | 패킷 헤더, 메시지 ID, 헤더·ID 조립 함수 |
+| `K-Drone/Protocol/` | 패킷·프레임 헤더, 메시지 ID, 헤더·ID 조립 함수 |
 | `K-Drone/Serialization/` | 패킷 ↔ 바이트 배열 변환 |
 | `K-Drone/Checksum/` | CRC32 |
+| `K-Drone/Frame/` | JPEG 프레임을 패킷으로 나누기, 합치기 |
 | `build/` | CMake 빌드 산출물. 커밋하지 않는다 |
 
 - 모듈마다 헤더는 `Inc/`, 소스는 `Src/`에 둔다. `.cpp`를 추가하면 `CMakeLists.txt`의 `add_library`에, 새 `Inc/` 폴더를 만들면 `target_include_directories`에 등록한다.

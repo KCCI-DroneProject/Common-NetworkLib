@@ -40,4 +40,21 @@ struct KPacketHeader
     std::uint16_t messageId = 0;
     std::uint32_t payloadSize = 0; // 패킷 헤더 뒤에 오는 Payload 길이. UART에서 붙이는 CRC는 포함하지 않는다.
 };
+
+// 영상 패킷: [KPacketHeader 8 | KFrameHeader 6 | JPEG 조각]
+struct KFrameHeader
+{
+    static constexpr std::size_t K_SERIALIZED_SIZE = 6;
+    static constexpr std::size_t K_MAX_PACKET_SIZE = 1200; // Wi-Fi에서 IP 단편화가 생기지 않는 크기
+    static constexpr std::size_t K_MAX_CHUNK_SIZE = K_MAX_PACKET_SIZE - KPacketHeader::K_SERIALIZED_SIZE - K_SERIALIZED_SIZE; // 1,186바이트
+    static constexpr std::size_t K_MAX_CHUNK_COUNT = 255;                                 // chunkCount(uint8_t)의 최댓값
+    static constexpr std::size_t K_MAX_FRAME_SIZE = K_MAX_CHUNK_SIZE * K_MAX_CHUNK_COUNT; // JPEG 한 장 최대 302,430바이트(약 302KB)
+
+    std::uint16_t frameId = 0;
+    std::uint8_t chunkIndex = 0; // 0부터 chunkCount - 1까지
+    std::uint8_t chunkCount = 0;
+    std::uint16_t chunkSize = 0; // 이 패킷에 담긴 JPEG 조각 길이
+
+    K_SERIALIZE_FIELDS(frameId, chunkIndex, chunkCount, chunkSize)
+};
 } // namespace KDrone
