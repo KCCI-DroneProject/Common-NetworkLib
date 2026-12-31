@@ -39,7 +39,7 @@
 - `std::format`과 `iostream`은 펌웨어 크기를 크게 늘리므로 쓰지 않는다. 로그는 라이브러리를 쓰는 쪽에서 남긴다.
 - `new` / `delete`로 직접 동적 할당하지 않는다.
 - `NULL`, `0`을 널 포인터로 쓰지 않는다. `nullptr`을 쓴다.
-- 매크로 함수를 만들지 않는다. `inline`(또는 `constexpr`) 함수를 쓴다. 상수도 매크로보다 `const` / `constexpr`을 우선한다.
+- 상수는 매크로보다 `const` / `constexpr`을 우선한다.
 - `typedef struct`를 쓰지 않는다. `struct KPoint { ... };`로 선언한다.
 - `auto`를 남발하지 않는다. 누가 봐도 타입을 추적할 수 있을 때(범위 기반 for, 반복자 등)만 쓴다.
 
