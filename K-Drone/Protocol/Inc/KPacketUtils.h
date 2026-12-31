@@ -9,6 +9,7 @@ namespace KDrone
 // | ACK | NFY |  받는 장치  |  메시지 번호 |
 constexpr std::uint16_t K_ACK_BIT = 0x8000;
 constexpr std::uint16_t K_NOTIFY_BIT = 0x4000;
+constexpr std::uint16_t K_DEVICE_MASK = 0x3F00;
 
 [[nodiscard]] constexpr std::uint16_t MakeAck(const std::uint16_t requestId)
 {
@@ -32,6 +33,24 @@ constexpr std::uint16_t K_NOTIFY_BIT = 0x4000;
 
 [[nodiscard]] constexpr KDevice GetDevice(const std::uint16_t messageId)
 {
-    return static_cast<KDevice>((messageId >> 8) & 0x3F);
+    return static_cast<KDevice>((messageId & K_DEVICE_MASK) >> 8);
+}
+
+[[nodiscard]] constexpr std::uint16_t SetDevice(const std::uint16_t messageId, const KDevice device)
+{
+    return static_cast<std::uint16_t>((messageId & ~K_DEVICE_MASK) | (static_cast<std::uint16_t>(device) << 8));
+}
+
+[[nodiscard]] constexpr std::uint16_t RemoveDevice(const std::uint16_t messageId)
+{
+    return static_cast<std::uint16_t>(messageId & ~K_DEVICE_MASK);
+}
+
+[[nodiscard]] constexpr KPacketHeader MakeHeader(const KDevice device, const std::uint16_t messageId, const std::uint32_t payloadSize)
+{
+    KPacketHeader header;
+    header.messageId = SetDevice(messageId, device);
+    header.payloadSize = payloadSize;
+    return header;
 }
 } // namespace KDrone

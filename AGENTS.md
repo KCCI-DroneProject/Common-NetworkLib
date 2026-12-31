@@ -9,7 +9,7 @@
 ## 폴더 구조
 | 경로 | 내용 |
 | --- | --- |
-| `K-Drone/Protocol/` | 패킷 헤더, 메시지 ID, ID 비트 처리 함수 |
+| `K-Drone/Protocol/` | 패킷 헤더, 메시지 ID, 헤더·ID 조립 함수 |
 | `K-Drone/Serialization/` | 패킷 ↔ 바이트 배열 변환 |
 | `K-Drone/Checksum/` | CRC32 |
 | `build/` | CMake 빌드 산출물. 커밋하지 않는다 |
