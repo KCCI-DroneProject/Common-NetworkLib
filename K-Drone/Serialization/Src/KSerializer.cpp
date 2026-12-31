@@ -36,6 +36,11 @@ KSerializer &KSerializer::operator<<(const std::span<const std::uint8_t> bytes)
     return *this;
 }
 
+KSerializer &KSerializer::operator<<(const std::string_view inText)
+{
+    return *this << std::span(reinterpret_cast<const std::uint8_t *>(inText.data()), inText.size());
+}
+
 void KSerializer::Write(const std::uint64_t value, const std::size_t size)
 {
     if (!isValid)

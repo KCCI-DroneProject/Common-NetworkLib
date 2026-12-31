@@ -24,6 +24,7 @@ target_precompile_headers(${PROJECT_NAME} PUBLIC
     "$<$<COMPILE_LANGUAGE:CXX>:<cstddef$<ANGLE-R>>"
     "$<$<COMPILE_LANGUAGE:CXX>:<cstdint$<ANGLE-R>>"
     "$<$<COMPILE_LANGUAGE:CXX>:<span$<ANGLE-R>>"
+    "$<$<COMPILE_LANGUAGE:CXX>:<string_view$<ANGLE-R>>"
     "$<$<COMPILE_LANGUAGE:CXX>:<tuple$<ANGLE-R>>"
     "$<$<COMPILE_LANGUAGE:CXX>:<type_traits$<ANGLE-R>>"
 )

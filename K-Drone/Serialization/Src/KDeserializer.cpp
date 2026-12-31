@@ -43,6 +43,12 @@ std::span<const std::uint8_t> KDeserializer::ReadBytes(const std::size_t size)
     return bytes;
 }
 
+std::string_view KDeserializer::ReadString(const std::size_t inSize)
+{
+    const std::span<const std::uint8_t> bytes = ReadBytes(inSize);
+    return {reinterpret_cast<const char *>(bytes.data()), bytes.size()};
+}
+
 std::uint64_t KDeserializer::Read(const std::size_t size)
 {
     if (!isValid)

@@ -31,6 +31,8 @@ public:
     KSerializer &operator<<(double value);
     KSerializer &operator<<(const KPacketHeader &header);
     KSerializer &operator<<(std::span<const std::uint8_t> bytes);
+    // 글자만 복사한다. 길이와 '\0'은 쓰지 않는다.
+    KSerializer &operator<<(std::string_view inText);
 
     [[nodiscard]] bool IsValid() const { return isValid; }
 
