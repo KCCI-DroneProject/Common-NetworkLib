@@ -2,19 +2,6 @@
 
 #include "KPacketType.h"
 
-// 구조체 안에 적으면 KSerializer <<, KDeserializer >>로 보내고 받을 수 있다.
-// 적은 순서대로 전송하며, 빠뜨린 필드는 전송되지 않는다.
-// 예: K_SERIALIZE_FIELDS(sequence, throttle)
-#define K_SERIALIZE_FIELDS(...)                                                                                        \
-    constexpr auto GetFields()                                                                                         \
-    {                                                                                                                  \
-        return std::tie(__VA_ARGS__);                                                                                  \
-    }                                                                                                                  \
-    constexpr auto GetFields() const                                                                                   \
-    {                                                                                                                  \
-        return std::tie(__VA_ARGS__);                                                                                  \
-    }
-
 namespace KDrone
 {
 // messageId 16비트 (ACK, NFY가 둘 다 0이면 REQ)
